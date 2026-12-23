@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>emodimo10 — Fun Mini-Game Arcade</title>
+  <meta name="description" content="Play 6 fast, free browser mini-games on emodimo10: Snake Rush, 2048 Emoji, Brick Breaker, Emoji Match, Tap Blitz, and Tic-Tac-Toe AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Popunder ad script is dynamically injected here by ads-manager.js when configured in ads-config.js -->
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" id="brandHome">
+        <span class="brand-mark" aria-hidden="true">🎮</span>
+        <span>emodimo10 <span class="brand-badge">ARCADE</span></span>
+      </a>
+
+      <div class="header-actions">
+        <div class="stat-pill hide-sm" title="Total games played">
+          <span>Plays</span>
+          <strong id="totalPlays">0</strong>
+        </div>
+        <div class="stat-pill" title="Best score across games">
+          <span>Best</span>
+          <strong id="topScore">0</strong>
+        </div>
+        <button class="icon-btn" id="soundToggle" type="button" aria-label="Toggle sound effects">
+          <span id="soundIcon">🔊</span>
+          <span class="hide-sm">Sound</span>
+        </button>
+        <button class="icon-btn accent" id="openAdInspector" type="button">
+          <span>📢</span>
+          <span>Ad Slots (9)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell" id="top">
+    <!-- Left Desktop Skyscraper Rail: Banner 160x300 -->
+    <aside class="side-rail" aria-label="Left ad rail">
+      <div class="ad-slot ad-160x300" data-ad-slot="banner-160x300"></div>
+    </aside>
+
+    <!-- Main Arcade Column -->
+    <main class="main-column">
+      <!-- Top Leaderboard: Banner 728x90 -->
+      <div class="ad-wrap-center">
+        <div class="ad-slot ad-728x90" data-ad-slot="banner-728x90"></div>
+      </div>
+
+      <!-- Active Game Stage (hidden until a game is launched) -->
+      <section class="stage-section" id="gameStage" aria-live="polite">
+        <div class="stage-header">
+          <div class="stage-title-wrap">
+            <span class="game-emoji" id="stageEmoji">🐍</span>
+            <div>
+              <h2 id="stageTitle">Game</h2>
+              <p class="stage-subtitle" id="stageDesc">Play right here</p>
+            </div>
+          </div>
+          <div class="game-controls-bar">
+            <button class="btn btn-secondary" id="restartGameBtn" type="button">↻ Restart</button>
+            <button class="btn btn-secondary" id="closeGameBtn" type="button">✕ Back to Arcade</button>
+          </div>
+        </div>
+
+        <div class="stage-body">
+          <div class="game-canvas-panel" id="gameMount"></div>
+          <div class="stage-side">
+            <!-- Banner 300x250 moves here during active gameplay -->
+            <div id="stageSlot300Anchor" class="ad-wrap-center"></div>
+            <div class="ad-status-strip" style="width:100%;">
+              <span>Tip: High scores save automatically on this device.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner 468x60 moves here during active gameplay -->
+        <div id="stageSlot468Anchor" class="ad-wrap-center"></div>
+      </section>
+
+      <!-- Hero Section -->
+      <section class="hero">
+        <div>
+          <div class="hero-eyebrow">⚡ Instant-play • No login • Mobile &amp; Desktop</div>
+          <h1>Play fun mini-games on <span>emodimo10</span></h1>
+          <p>
+            Six crisp, zero-lag arcade, puzzle, and reaction games built right into your browser.
+            Beat your high score, trigger combos, and jump straight into any game in one tap.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="playRandomBtn" type="button">🎲 Surprise Me</button>
+            <a class="btn btn-secondary" href="#games">Browse All 6 Games</a>
+          </div>
+        </div>
+
+        <!-- Medium Rectangle: Banner 300x250 (default home anchor) -->
+        <div id="heroSlot300Anchor" class="ad-wrap-center">
+          <div class="ad-slot ad-300x250" data-ad-slot="banner-300x250"></div>
+        </div>
+      </section>
+
+      <!-- Native Banner (Full-width responsive slot) -->
+      <section aria-label="Sponsored content">
+        <div class="ad-slot ad-native" data-ad-slot="native-banner"></div>
+      </section>
+
+      <!-- Games Toolbar -->
+      <section id="games" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="toolbar">
+          <h2 class="section-title">Mini-Games</h2>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all" type="button">All</button>
+            <button class="filter-btn" data-filter="arcade" type="button">Arcade</button>
+            <button class="filter-btn" data-filter="puzzle" type="button">Puzzle</button>
+            <button class="filter-btn" data-filter="quick" type="button">Quick</button>
+            <input class="search-input" id="gameSearch" type="search" placeholder="Search games..." aria-label="Search games" />
+          </div>
+        </div>
+
+        <div class="games-grid" id="gamesGrid"></div>
+      </section>
+
+      <!-- Classic Banner: 468x60 (default home anchor) -->
+      <div id="homeSlot468Anchor" class="ad-wrap-center">
+        <div class="ad-slot ad-468x60" data-ad-slot="banner-468x60"></div>
+      </div>
+
+      <!-- Compact Adsterra Readiness Bar -->
+      <section class="ad-status-strip" aria-label="Adsterra ad units status">
+        <div>
+          <strong>Adsterra Setup:</strong>
+          <span id="adSummaryText">9 ad slots ready (placeholders shown)</span>
+        </div>
+        <div class="ad-badge-list" id="adChipList"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p style="margin:0;">
+          © <span id="yearNow"></span> <strong>emodimo10</strong> • Built for fast browser gaming •
+          <button type="button" id="footerInspectorBtn" style="background:none;border:0;color:var(--accent);padding:0;text-decoration:underline;">Inspect 9 Ad Slots</button>
+        </p>
+      </footer>
+    </main>
+
+    <!-- Right Desktop Skyscraper Rail: Banner 160x600 -->
+    <aside class="side-rail" aria-label="Right ad rail">
+      <div class="ad-slot ad-160x600" data-ad-slot="banner-160x600"></div>
+    </aside>
+  </div>
+
+  <!-- Sticky Bottom Bar: Banner 320x50 -->
+  <div class="sticky-mobile-ad" id="stickyMobileAd">
+    <button class="sticky-ad-close" id="closeStickyAd" type="button" aria-label="Hide bottom banner">×</button>
+    <div class="ad-slot ad-320x50" data-ad-slot="banner-320x50"></div>
+  </div>
+
+  <!-- Floating Social Bar preview (shown only while showPlaceholders is true & social-bar is not live) -->
+  <div class="floating-social-bar-preview" id="socialBarPreview" role="status">
+    <span class="social-dot" aria-hidden="true"></span>
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:0.76rem;font-weight:700;color:var(--text);">Social Bar Slot</div>
+      <div style="font-size:0.68rem;color:var(--text-muted);font-family:var(--font-mono);">Adsterra floating widget ready</div>
+    </div>
+    <button type="button" id="closeSocialPreview" style="background:none;border:0;color:var(--text-muted);font-size:1rem;">×</button>
+  </div>
+
+  <!-- Ad Inspector Modal -->
+  <div class="modal-backdrop" id="adInspectorModal" role="dialog" aria-modal="true" aria-labelledby="adInspectorTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="adInspectorTitle">Adsterra Ad Units (9 Configured)</h3>
+        <button class="icon-btn" id="closeAdInspector" type="button">✕ Close</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:0.86rem;color:var(--text-muted);">
+        Paste your real Adsterra scripts into <code style="color:var(--accent);">public/ads-config.js</code> and set
+        <code style="color:var(--accent);">enabled: true</code> for each slot. Placeholders vanish automatically for live units.
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+        <button class="btn btn-secondary" id="togglePlaceholdersBtn" type="button">Hide Placeholders</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Format</th>
+              <th>Size / Type</th>
+              <th>Placement</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="adInspectorRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="./ads-config.js"></script>
+  <script src="./ads-manager.js"></script>
+  <script src="./games.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
